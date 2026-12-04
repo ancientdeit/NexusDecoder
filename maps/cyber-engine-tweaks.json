@@ -1,0 +1,179 @@
+{
+  "entries": [
+    {
+      "hash": "F0EAC30BF20A745D",
+      "path": "bin/x64/LICENSE",
+      "size": 1085
+    },
+    {
+      "hash": "B22A6D4E2D34E07F",
+      "path": "bin/x64/global.ini",
+      "size": 167
+    },
+    {
+      "hash": "25354D3468518DDB",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 7665152
+    },
+    {
+      "hash": "4207133E5D7771DF",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 7383552
+    },
+    {
+      "hash": "4278E9C6082B1590",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 8230400
+    },
+    {
+      "hash": "460910F37083DF7C",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 7391744
+    },
+    {
+      "hash": "58D95300FDDA322E",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 7929856
+    },
+    {
+      "hash": "6B95813A3763D9CE",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 8167424
+    },
+    {
+      "hash": "D2830A015E7BE3FA",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 7665152
+    },
+    {
+      "hash": "FC08C2D5A9DBB330",
+      "path": "bin/x64/plugins/cyber_engine_tweaks.asi",
+      "size": 8150528
+    },
+    {
+      "hash": "B62A1399EF1C38F1",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/ThirdParty_LICENSES",
+      "size": 30820
+    },
+    {
+      "hash": "B80AFE8AE9882D07",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/ThirdParty_LICENSES",
+      "size": 29643
+    },
+    {
+      "hash": "51FAB10D52D8AC2A",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSans-Regular.ttf",
+      "size": 556216
+    },
+    {
+      "hash": "62923066950CC93D",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSansJP-Regular.otf",
+      "size": 4548208
+    },
+    {
+      "hash": "6A56DCD0357B68DD",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSansKR-Regular.otf",
+      "size": 4744692
+    },
+    {
+      "hash": "E9EAEBF0C477EB65",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSansMono-Regular.ttf",
+      "size": 383844
+    },
+    {
+      "hash": "255F1F653A417F73",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSansSC-Regular.otf",
+      "size": 8482020
+    },
+    {
+      "hash": "2DD3463A6829EB72",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSansTC-Regular.otf",
+      "size": 5766468
+    },
+    {
+      "hash": "2363F66B2B12ADEE",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/NotoSansThai-Regular.ttf",
+      "size": 47404
+    },
+    {
+      "hash": "E51054EFE50C90F7",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/fonts/materialdesignicons.ttf",
+      "size": 1243500
+    },
+    {
+      "hash": "83670A28392FA2B2",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/scripts/IconGlyphs/icons.lua",
+      "size": 682986
+    },
+    {
+      "hash": "564B031D3D73FECD",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/scripts/json/LICENSE",
+      "size": 1068
+    },
+    {
+      "hash": "681672917A36119B",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/scripts/json/README.md",
+      "size": 1557
+    },
+    {
+      "hash": "F61FD8C77D020E6C",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/scripts/json/json.lua",
+      "size": 10026
+    },
+    {
+      "hash": "437BA7451DB53992",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark",
+      "size": 7163697
+    },
+    {
+      "hash": "651DD3E53D12DCDF",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark",
+      "size": 7091737
+    },
+    {
+      "hash": "9F93BB319FC966B6",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark",
+      "size": 7322386
+    },
+    {
+      "hash": "D6BDF44D9AA0656C",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark",
+      "size": 7161981
+    },
+    {
+      "hash": "FF504C933AF63CE1",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark",
+      "size": 7093741
+    },
+    {
+      "hash": "77F09957AF7242A3",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark",
+      "size": 3405057
+    },
+    {
+      "hash": "C82AED7A23076EB8",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark",
+      "size": 2756503
+    },
+    {
+      "hash": "D467D709AA037656",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark",
+      "size": 3377062
+    },
+    {
+      "hash": "DD59A6214020E2C8",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark",
+      "size": 3383123
+    },
+    {
+      "hash": "FA3CC2A1F62648BF",
+      "path": "bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark",
+      "size": 3411023
+    },
+    {
+      "hash": "D0648A2A863844C3",
+      "path": "bin/x64/version.dll",
+      "size": 905216
+    }
+  ]
+}

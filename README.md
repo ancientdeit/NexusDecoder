@@ -16,6 +16,8 @@ NexusDecoder to niezależny menedżer modów Cyberpunk 2077 dla Windows x64. Odc
 
 Nexus Mods App potrafi zapisać treść plików pod nazwami złożonymi z 16 cyfr szesnastkowych. Takie archiwum nie zawiera informacji, gdzie w grze był dany plik. Wybierz **Wczytaj mapowanie…** albo wpisz prawidłową ścieżkę w kolumnie **Ścieżka w grze**. Przykład to `archive/pc/mod/nazwa.archive`. Podejrzane, niejednoznaczne i niezgodne wpisy wymagają weryfikacji. Jeśli jeden mod korzysta z kilku archiwów, sprawdź jego kompletną listę plików i powtórz instalację dla potrzebnych paczek.
 
+Dla **Cyber Engine Tweaks** dostępne jest [gotowe mapowanie](maps/cyber-engine-tweaks.json) na podstawie oficjalnych paczek CET od 1.34.1 do 1.38.1 (osiem wydań). Wczytaj JSON i sprawdź liczbę dopasowań. Archiwum zawierające pełną paczkę z tych wydań powinno dopasować 19 plików. [Oficjalne wydania CET](https://github.com/maximegmd/CyberEngineTweaks/releases)
+
 Jeżeli nadal masz działające CLI Nexus Mods App i jego bazę danych, otwórz PowerShell w katalogu aplikacji po jej zamknięciu i zapisz listę plików wybranej grupy moda. Nazwę loadoutu i grupy zastąp własnymi.
 
 ```powershell
