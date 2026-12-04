@@ -10,6 +10,8 @@ internal static class PathRules
     private static readonly HashSet<string> LoaderFiles = new(StringComparer.OrdinalIgnoreCase)
     {
         "bin/x64/dinput8.dll", "bin/x64/dxgi.dll", "bin/x64/version.dll", "bin/x64/winmm.dll",
+        // Cyber Engine Tweaks ships these files alongside its loader.
+        "bin/x64/global.ini", "bin/x64/LICENSE",
     };
 
     private static readonly HashSet<string> ReservedNames = new(StringComparer.OrdinalIgnoreCase)

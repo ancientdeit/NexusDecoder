@@ -63,6 +63,33 @@ public sealed class ModManagerTests : IDisposable
     }
 
     [Fact]
+    public void InstallsAndRollsBackTheCyberEngineTweaksLayout()
+    {
+        const string configuration = "bin/x64/global.ini";
+        const string license = "bin/x64/LICENSE";
+        const string loader = "bin/x64/version.dll";
+        const string plugin = "bin/x64/plugins/cyber_engine_tweaks.asi";
+        WriteGameFile(configuration, "original configuration");
+        var archive = Archive(($"Game/{configuration}", "CET configuration"), ($"Game/{license}", "CET license"),
+            ($"Game/{loader}", "loader bytes"), ($"Game/{plugin}", "plugin bytes"));
+        var plan = _manager.Preview(archive);
+        Assert.True(plan.CanInstall);
+        Assert.Equal(configuration, Assert.Single(plan.Files, file => file.WillReplace).RelativePath);
+
+        var mod = _manager.Install("Cyber Engine Tweaks", archive, replaceExisting: true,
+            approvedReplacements: new HashSet<string> { configuration });
+        Assert.Equal("CET configuration", File.ReadAllText(GamePath(configuration)));
+        Assert.Equal("CET license", File.ReadAllText(GamePath(license)));
+        Assert.Equal(4, mod.Files.Count);
+
+        _manager.Uninstall(mod.Id);
+        Assert.Equal("original configuration", File.ReadAllText(GamePath(configuration)));
+        Assert.False(File.Exists(GamePath(license)));
+        Assert.False(File.Exists(GamePath(loader)));
+        Assert.False(File.Exists(GamePath(plugin)));
+    }
+
+    [Fact]
     public void UninstallKeepsFileModifiedByAnotherToolAndLeavesRegistryIntact()
     {
         const string relativePath = "r6/config/settings.xml";

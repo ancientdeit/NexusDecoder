@@ -41,7 +41,7 @@ Jeżeli dane zawierają tylko treść, wyeksportuj pliki i poszukaj ścieżek w 
 
 - Rejestr instalacji, dziennik przerwanej operacji i nadpisane pliki są przechowywane w `%LOCALAPPDATA%\NexusDecoder\games`. Zachowaj ten katalog do czasu usunięcia modów.
 - Podgląd blokuje konflikty między zarejestrowanymi modami. Aby zamienić jeden mod na inny, usuń najpierw aktualnego właściciela ścieżki. Zastąpienie pliku spoza rejestru wymaga potwierdzenia jego ścieżki.
-- Instalacja obsługuje popularne katalogi modów Cyberpunka, w tym `archive/pc/mod`, `mods`, `r6/scripts`, `r6/tweaks`, `r6/config`, `red4ext`, `bin/x64/plugins` i `engine/config`, oraz wybrane biblioteki ładujące z `bin/x64`. Pliki bazowe `archive/pc/content` i `archive/pc/ep1`, plik wykonywalny gry i zapisy są poza zakresem.
+- Instalacja obsługuje popularne katalogi modów Cyberpunka, w tym `archive/pc/mod`, `mods`, `r6/scripts`, `r6/tweaks`, `r6/config`, `red4ext`, `bin/x64/plugins` i `engine/config`, oraz wybrane biblioteki ładujące z `bin/x64`. Obsługiwany jest pełny układ plików Cyber Engine Tweaks. Pliki bazowe `archive/pc/content` i `archive/pc/ep1`, plik wykonywalny gry i zapisy są poza zakresem.
 - Aplikacja zapisuje pliki na dysku. Wymagania modów, kolejność ładowania oraz dodatkowe kroki, takie jak kompilacja REDmod, pozostają zgodne z instrukcjami autorów modów.
 
 ## Budowanie
