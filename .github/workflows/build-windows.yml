@@ -1,0 +1,200 @@
+name: Windows x64 build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'src/**'
+      - '.github/workflows/build-windows.yml'
+      - 'global.json'
+      - 'Directory.Build.*'
+      - 'Directory.Packages.props'
+      - 'NuGet.Config'
+      - 'LICENSE'
+      - 'LICENSE.md'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/build-windows.yml'
+      - 'global.json'
+      - 'Directory.Build.*'
+      - 'Directory.Packages.props'
+      - 'NuGet.Config'
+      - 'LICENSE'
+      - 'LICENSE.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, package and open NexusDecoder
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      APP_PROJECT: src/NexusDecoder.App/NexusDecoder.App.csproj
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      commit: ${{ steps.version.outputs.commit }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install pinned .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Resolve version and commit
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:RUNNER_ARCH -ne 'X64') {
+            throw 'Windows packaging requires a native x64 runner.'
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tag = $env:GITHUB_REF_NAME
+            if ($tag -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
+              throw 'Release tags must look like v0.1.0 or v0.1.0-beta.1.'
+            }
+            $version = $tag.Substring(1)
+          } else {
+            $version = dotnet msbuild "$env:APP_PROJECT" -nologo -getProperty:Version
+            if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the project version.' }
+          }
+          $commit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the checked-out commit.' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "commit=$commit" >> $env:GITHUB_OUTPUT
+
+      - name: Restore Windows x64 dependencies
+        run: dotnet restore "$env:APP_PROJECT" -r win-x64 -p:SelfContained=true
+
+      - name: Publish self-contained Windows x64 Release
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: >
+          dotnet publish "$env:APP_PROJECT" -c Release -r win-x64 --self-contained true
+          --no-restore -p:Version=$env:APP_VERSION -p:PublishReadyToRun=false
+          -p:DebugType=none -p:DebugSymbols=false -o "$env:RUNNER_TEMP/nexusdecoder-publish"
+
+      - name: Verify the executable and package Windows distribution
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          COMMIT_SHA: ${{ steps.version.outputs.commit }}
+        run: |
+          $publish = Join-Path $env:RUNNER_TEMP 'nexusdecoder-publish'
+          if (!(Test-Path (Join-Path $publish 'coreclr.dll'))) {
+            throw 'The packaged app is missing the self-contained .NET runtime.'
+          }
+          if (!(Get-ChildItem $publish -Filter 'SharpZstd.Native.dll' -File -Recurse)) {
+            throw 'The packaged app is missing the native Windows NX decompressor.'
+          }
+          $exe = Join-Path $publish 'NexusDecoder.App.exe'
+          $reader = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead($exe))
+          try {
+            $reader.BaseStream.Position = 0x3c
+            $reader.BaseStream.Position = $reader.ReadInt32()
+            if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664) {
+              throw 'Expected an x64 Windows PE executable.'
+            }
+          } finally {
+            $reader.Dispose()
+          }
+
+          foreach ($license in @('LICENSE', 'LICENSE.md')) {
+            if (Test-Path $license) { Copy-Item $license $publish }
+          }
+          $out = New-Item -ItemType Directory -Force dist
+          $zip = 'NexusDecoder-win-x64.zip'
+          $zipPath = Join-Path $out.FullName $zip
+          [System.IO.Compression.ZipFile]::CreateFromDirectory($publish, $zipPath)
+          $hash = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          ("$hash  $zip" + [char]10) | Set-Content dist/SHA256SUMS.txt -Encoding ascii -NoNewline
+          "Version $env:APP_VERSION", "Commit $env:COMMIT_SHA", 'Platform win-x64' |
+            Set-Content dist/BUILD-INFO.txt -Encoding ascii
+
+      - name: Open the packaged Windows GUI
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:RUNNER_TEMP 'nexusdecoder-smoke'
+          Expand-Archive -LiteralPath 'dist/NexusDecoder-win-x64.zip' -DestinationPath $app
+          $exe = Join-Path $app 'NexusDecoder.App.exe'
+          $marker = Join-Path $env:RUNNER_TEMP 'nexusdecoder-shown.txt'
+          $stdout = Join-Path $env:RUNNER_TEMP 'nexusdecoder-stdout.log'
+          $stderr = Join-Path $env:RUNNER_TEMP 'nexusdecoder-stderr.log'
+          $argument = '--smoke-test "{0}"' -f $marker
+          $process = Start-Process -FilePath $exe -ArgumentList $argument -WorkingDirectory $app -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+          try {
+            if (!$process.WaitForExit(60000)) {
+              $process.Kill($true)
+              throw 'The packaged GUI did not exit within one minute.'
+            }
+            if ($process.ExitCode -ne 0) {
+              throw "The packaged GUI exited with code $($process.ExitCode)."
+            }
+            if (!(Test-Path $marker) -or (Get-Content -LiteralPath $marker -Raw).Trim() -cne 'NexusDecoder.MainForm shown') {
+              throw 'The packaged GUI did not report showing the main window.'
+            }
+            Get-Content -LiteralPath $marker
+          } finally {
+            $process.Dispose()
+            Get-Content -LiteralPath $stdout, $stderr
+          }
+
+      - name: Upload Windows distribution
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: NexusDecoder-win-x64
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish tagged Windows release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the verified Windows distribution
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: NexusDecoder-win-x64
+          path: dist
+
+      - name: Verify SHA-256
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          APP_VERSION: ${{ needs.build.outputs.version }}
+          BUILD_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          options=()
+          if [[ "$APP_VERSION" == *-* ]]; then
+            options+=(--prerelease)
+          fi
+          notes="$(printf 'Unsigned Windows x64 portable build.\n\n- Build version %s\n- Git commit %s\n' "$APP_VERSION" "$BUILD_COMMIT")"
+          gh release create "$RELEASE_TAG" --verify-tag --generate-notes --notes "$notes" \
+            --title "NexusDecoder $APP_VERSION" "${options[@]}" \
+            dist/NexusDecoder-win-x64.zip dist/SHA256SUMS.txt dist/BUILD-INFO.txt
